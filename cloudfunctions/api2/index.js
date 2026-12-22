@@ -594,18 +594,22 @@ async function deleteHistory(openid, event) {
 }
 
 // 清理快照中的 base64 头像大字段（历史 bug：转账/房间成员快照带了 base64 头像，大量流水时返回体超限）
-// 控制台云端测试执行：{"action":"stripAvatars"}；返回 hasMore:true 时再执行 {"action":"stripAvatars","skip":<nextSkip>} 直到 hasMore:false
-// 每次只处理少量记录，逐条容错，不依赖批量 update / 点路径 / command.remove
+// 控制台云端测试执行：{"action":"stripAvatars"} 会在时间预算内尽量多处理（约 14 秒 / 最多 1000 条）；
+// 返回 hasMore:true 时用 {"action":"stripAvatars","skip":<nextSkip>} 续跑，直到 hasMore:false
+// 逐条容错，不依赖批量 update / 点路径 / command.remove
 async function stripAvatars(event) {
   event = event || {};
   var out = { scanned: 0, transfersFixed: 0, roomsScanned: 0, roomsCleaned: 0, hasMore: false, nextSkip: 0, errors: [] };
   var pageSize = 20;
-  var pages = Math.max(1, Math.min(10, parseInt(event.pages, 10) || 5));
+  var pages = Math.max(1, Math.min(100, parseInt(event.pages, 10) || 50));
   var skip = Math.max(0, parseInt(event.skip, 10) || 0);
+  var startedAt = Date.now();
+  var TIME_BUDGET = 14000; // 云函数超时 20 秒，留余量；到点提前返回 nextSkip 供续跑
   // 1. transfers：把 from/to 整体重写为精简字段（去掉 avatar）
   try {
     var full = false;
     for (var p = 0; p < pages; p++) {
+      if (Date.now() - startedAt > TIME_BUDGET) { full = true; break; }
       var tres = await db.collection('transfers').orderBy('_id', 'asc').skip(skip).limit(pageSize).get();
       var list = tres.data || [];
       out.scanned += list.length;
@@ -761,7 +765,7 @@ async function getRoomQR(openid, event) {
 async function handle(event) {
   // 自检：验证部署版本与数据库连通性，控制台云端测试执行 {"action":"ping"}
   if (event.action === 'ping') {
-    var info = { version: '2026-12-20-4', node: process.version, time: new Date().toISOString() };
+    var info = { version: '2026-12-22-1', node: process.version, time: new Date().toISOString() };
     try {
       var pr = await db.collection('users').limit(1).get();
       info.db = 'ok';
