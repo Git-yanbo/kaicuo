@@ -1,0 +1,225 @@
+/* 开搓 · 全局样式（翡翠牌桌风） */
+page {
+  --bg: #eef2ec;
+  --card: #ffffff;
+  --nav-ink: #1f352c;
+  --ink: #22312b;
+  --muted: #84968c;
+  --line: #e2e9e0;
+  --brand1: #155c45;
+  --brand2: #23825f;
+  --brand-solid: #1b6b50;
+  --brand-shadow: rgba(21, 92, 69, 0.25);
+  --brand-tint: rgba(21, 92, 69, 0.07);
+  --brand-line: rgba(21, 92, 69, 0.30);
+  --gold1: #e5c07b;
+  --gold2: #cda052;
+  --gold-ink: #4c3a12;
+  --gold-num: #c2952f;
+  --pos: #c74a37;
+  --neg: #2f8f5f;
+  --mutedbg: #9aa8a0;
+  --yearbar: #e4ebe2;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+}
+
+button {
+  font-family: inherit;
+  padding: 0;
+  margin: 0;
+  background: none;
+  line-height: inherit;
+  font-size: inherit;
+}
+button::after {
+  border: none;
+}
+
+.pos { color: var(--pos); }
+.neg { color: var(--neg); }
+.zero { color: var(--muted); }
+
+/* 分区标题：房间流水 / 历史战局 */
+.sect-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.sect-head .small {
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ---------- 头像 ---------- */
+.ava {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  flex: none;
+  overflow: hidden;
+}
+.ava.small {
+  width: 34px;
+  height: 34px;
+  font-size: 18px;
+}
+.ava image {
+  width: 100%;
+  height: 100%;
+}
+
+.mechip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--pos);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 600;
+  padding: 0 3px;
+  margin: 0 3px;
+  vertical-align: -2.5px;
+}
+
+/* ---------- 弹层 ---------- */
+.ovl {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  background: rgba(10, 16, 12, 0.48);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.ovl.center {
+  justify-content: center;
+  padding: 0 28px;
+}
+.sheet {
+  background: var(--card);
+  border-radius: 18px 18px 0 0;
+  padding: 16px 16px 20px;
+  color: var(--ink);
+  max-height: 82vh;
+  overflow-y: auto;
+}
+.shead {
+  display: flex;
+  align-items: center;
+}
+.sheet .title {
+  font-size: 16px;
+  font-weight: 600;
+}
+.xbtn {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1;
+  padding: 4px 8px;
+  flex: none;
+}
+.sub {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.fldlab {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 13px 0 7px;
+}
+.cta {
+  margin-top: 15px;
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, var(--brand1), var(--brand2));
+  text-align: center;
+  box-sizing: border-box;
+}
+.cta:active {
+  transform: scale(0.98);
+}
+.tip {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 9px;
+}
+.dlg {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 18px 16px 14px;
+  color: var(--ink);
+  width: 100%;
+  box-sizing: border-box;
+}
+.dlg .title {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.netline {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  padding: 5.5px 2px;
+  border-bottom: 1px dashed var(--line);
+}
+.netline .val {
+  font-weight: 700;
+}
+.warn {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+  margin: 11px 0 13px;
+  line-height: 1.6;
+}
+.btns {
+  display: flex;
+  gap: 10px;
+}
+.ghost {
+  flex: 1;
+  border: 1px solid var(--line);
+  background: none;
+  border-radius: 10px;
+  padding: 10px 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.solid {
+  flex: 1;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--brand-solid);
+}

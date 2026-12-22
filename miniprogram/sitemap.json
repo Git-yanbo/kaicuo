@@ -1,0 +1,9 @@
+{
+  "desc": "开搓记账",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "kaicuo",
+  "version": "1.0.0",
+  "description": "牌友局上记输赢：创建房间 → 好友扫码/房号/分享卡片进房 → 输家**点头像**给赢家记账（金额 2/4/8/16/32/64/其他）→ 结算关房 → 自动归档历史、累计积分。",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "miniprogram-compiler": "^0.2.3"
+  }
+}

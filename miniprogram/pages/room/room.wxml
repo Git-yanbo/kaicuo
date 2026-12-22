@@ -1,0 +1,138 @@
+<view wx:if="{{loading}}" class="empty">进入房间中…</view>
+
+<block wx:elif="{{room}}">
+  <!-- 状态条（进行中时隐藏，信息由成员行和标题承载） -->
+  <view class="roombar" wx:if="{{room.status === 'settled' || observer}}">
+    <text class="stchip {{room.status === 'settled' ? 'end' : 'obs'}}">{{room.status === 'settled' ? '已结算' : '围观中'}}</text>
+    <text class="rt" wx:if="{{room.status === 'active' && observer}}">观察者模式 · 可随时退出，不参与记账</text>
+    <text class="rt" wx:elif="{{room.status === 'settled'}}">{{settledTime}} · 共 {{transfers.length}} 笔流水</text>
+  </view>
+
+  <!-- 玩家行（末尾为邀请槽位） -->
+  <scroll-view wx:if="{{room.status === 'active'}}" class="rankscroll" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+    <view class="rankrow">
+      <view
+        class="rk {{item.isMe ? 'me' : ''}} {{item.settled ? 'settled' : ''}} {{!item.isMe && !item.settled && !observer ? 'clickable' : ''}}"
+        wx:for="{{players}}"
+        wx:key="uid"
+        data-uid="{{item.uid}}"
+        bindtap="openTransfer"
+      >
+        <view class="ava small">
+          <image wx:if="{{item.avatar}}" src="{{item.avatar}}" mode="aspectFill" binderror="onAvatarErr" data-uid="{{item.uid}}" />
+          <text wx:else>{{item.emoji}}</text>
+        </view>
+        <view class="nm">{{item.name}}</view>
+        <view class="amt {{item.netCls}}">{{item.netText}}</view>
+        <view wx:if="{{item.settled}}" class="stag">已结算</view>
+      </view>
+      <view wx:if="{{!observer}}" class="rk addcol">
+        <view class="addbtn" bindtap="openQR" aria-label="邀请好友，出示房码">＋</view>
+        <view class="addlab">邀请</view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 已结算横幅 -->
+  <view wx:if="{{room.status === 'settled'}}" class="banner">✓ 房间已结算</view>
+
+  <!-- 最终积分（已结算） -->
+  <block wx:if="{{room.status === 'settled'}}">
+    <view class="sect-head">最终积分 <text class="small">按积分排名</text></view>
+    <view class="standrow {{item.first ? 'r1' : ''}} {{item.isMe ? 'hl' : ''}}" wx:for="{{standings}}" wx:key="rank">
+      <text class="no">{{item.rank}}</text>
+      <view class="ava small">
+        <image wx:if="{{item.avatar}}" src="{{item.avatar}}" mode="aspectFill" binderror="onStandAvatarErr" data-rank="{{item.rank}}" />
+        <text wx:else>{{item.emoji}}</text>
+      </view>
+      <view class="nm">{{item.name}}</view>
+      <view class="amt {{item.netCls}}">{{item.netText}}</view>
+    </view>
+  </block>
+
+  <!-- 转账流水 -->
+  <view class="sect-head">
+    转账记录
+    <text class="small" wx:if="{{room.status === 'active'}}">{{transfers.length}} 笔 · {{observer ? '观察者视角' : '实时更新'}}</text>
+    <text class="small" wx:else>全部记录</text>
+  </view>
+  <view wx:if="{{!transfers.length}}" class="empty">
+    暂无转账记录
+    <text wx:if="{{room.status === 'active'}}">，点击上方玩家头像记下第一笔</text>
+  </view>
+  <view class="tgroup" wx:for="{{transferGroups}}" wx:for-item="grp" wx:key="round">
+    <view wx:if="{{transferGroups.length > 1 || room.status === 'settled'}}" class="rounddiv"><text>第 {{grp.round}} 局</text></view>
+    <view class="trow" wx:for="{{grp.rows}}" wx:key="id">
+      <view class="tinfo">
+        <view class="who">
+          <text class="{{item.fromIsMe ? 'mename' : 'oname'}}">{{item.fromName}}</text>
+          <text class="wmid"> 向 </text>
+          <text class="{{item.toIsMe ? 'mename' : 'oname'}}">{{item.toName}}</text>
+          <text class="wmid"> 转账</text>
+        </view>
+        <view class="meta">{{item.meta}}</view>
+      </view>
+      <view class="tright">
+        <view class="amt {{item.amtCls}}">{{item.amtText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{room.status === 'settled'}}" class="timefoot">{{settledTime}}</view>
+  <view wx:if="{{room.status === 'settled'}}" class="archived">已归档到历史记录 · 不可再记账</view>
+  <view wx:if="{{room.status === 'active'}}" class="padbot"></view>
+
+  <!-- 底部操作：未个人结算的成员可个人结算 -->
+  <button wx:if="{{room.status === 'active' && !observer && !settledSelf}}" class="fab" bindtap="openSettleSelf">个人结算</button>
+  <view wx:if="{{room.status === 'active' && settledSelf}}" class="selfhint">你已个人结算，本局积分已锁定，等待其他成员</view>
+</block>
+
+<view wx:else class="empty">房间加载失败</view>
+
+<!-- 转账弹窗 -->
+<view class="ovl center" wx:if="{{showTransfer}}" bindtap="closeModal">
+  <view class="sheet transfer-card" catchtap="noop">
+    <view class="shead">
+      <text class="title">转账给 {{transferTo.name}}</text>
+      <text class="xbtn" bindtap="closeModal">×</text>
+    </view>
+    <view class="sub">输家记给赢家 · 双方实时可见</view>
+    <view class="fldlab">记账金额（元）</view>
+    <view class="achips">
+      <button
+        wx:for="{{amounts}}"
+        wx:key="*this"
+        class="achip {{chosenAmt === item ? 'on' : ''}}"
+        data-amt="{{item}}"
+        bindtap="pickAmt"
+      >{{item}}</button>
+      <button class="achip {{chosenAmt === 'other' ? 'on' : ''}}" data-amt="other" bindtap="pickAmt">其他</button>
+    </view>
+    <view class="amtbox" wx:if="{{chosenAmt === 'other'}}">
+      <text class="yen">¥</text>
+      <input type="digit" value="{{customAmt}}" bindinput="onCustomAmtInput" placeholder="输入金额" />
+    </view>
+    <button class="cta" bindtap="confirmTransfer">确认转账</button>
+  </view>
+</view>
+
+<!-- 出示房码 -->
+<view class="ovl" wx:if="{{showQR}}" bindtap="closeQR">
+  <view class="sheet qrsheet" catchtap="noop">
+    <view class="shead">
+      <text class="title">房间二维码</text>
+      <text class="xbtn" bindtap="closeQR">×</text>
+    </view>
+    <view class="qrwrap">
+      <image wx:if="{{qrBase64}}" class="qr" src="{{qrBase64}}" mode="aspectFit" />
+      <view wx:elif="{{qrLoading}}" class="qrplaceholder">生成中…</view>
+      <view wx:else class="qrplaceholder">
+        <text class="bigno">{{room.roomNo}}</text>
+        <text class="smallp">小程序码需正式发布后生成</text>
+      </view>
+    </view>
+    <view class="qrno">房号 {{room.roomNo}}</view>
+    <view class="qrtip">好友扫码进入房间 · 也可通过分享卡片进入</view>
+    <button class="cta" open-type="share">分享给好友进房</button>
+  </view>
+</view>

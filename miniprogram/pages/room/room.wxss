@@ -1,0 +1,426 @@
+page {
+  padding-bottom: 0;
+}
+
+.empty {
+  padding: 36px 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* ---------- 状态条 ---------- */
+.roombar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+.stchip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--neg);
+  flex: none;
+}
+.stchip.end {
+  background: var(--mutedbg);
+}
+.stchip.obs {
+  background: var(--gold-num);
+}
+.roombar .rt {
+  flex: 0 1 auto;
+  min-width: 0;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* 邀请槽位：与成员同排版（inline-block），紧跟最后一个成员右侧 */
+.rk.addcol {
+  vertical-align: top;
+}
+.addbtn {
+  display: flex;
+  width: 34px;
+  height: 34px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 1.5px dashed var(--brand-line);
+  color: var(--brand-solid);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand-tint);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.addbtn:active {
+  transform: scale(0.92);
+}
+.addlab {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1;
+}
+
+/* ---------- 玩家行 ---------- */
+.rankscroll {
+  width: 100%;
+  background: var(--card);
+  white-space: nowrap;
+}
+/* 留白放在内层包裹：滚动容器不会裁掉头像/描边边缘 */
+.rankrow {
+  display: inline-block;
+  min-width: 100%;
+  box-sizing: border-box;
+  background: var(--card);
+  padding: 13px 6px 14px;
+  white-space: nowrap;
+}
+.rk {
+  width: 78px; /* 6 × 昵称字宽(13px)：容纳 5 个字 + 省略号 */
+  text-align: center;
+  display: inline-block;
+  vertical-align: top;
+  /* 点击区域上下顶满成员栏（负边距抵消留白，视觉位置不变） */
+  padding: 13px 0 14px;
+  margin: -13px 0 -14px;
+  box-sizing: border-box;
+}
+.rk .ava {
+  margin: 0 auto;
+}
+/* 整列可点：按下时整块淡色反馈 */
+.rk.clickable {
+  border-radius: 10px;
+  transition: background 0.1s;
+}
+.rk.clickable:active {
+  background: var(--brand-tint);
+}
+.rk .nm {
+  font-size: 13px; /* 与转账记录文字同字号 */
+  color: var(--muted);
+  margin-top: 4px;
+  padding: 0 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rk .amt {
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 1px;
+}
+/* 自己的一列：淡色底 + 头像描边 + 昵称高亮（不占用昵称行，保证对齐） */
+.rk.me {
+  background: var(--brand-tint);
+  border-radius: 10px;
+  margin: -13px -2px -14px;
+  padding: 13px 2px 14px;
+}
+.rk.me .ava {
+  box-shadow: 0 0 0 2px var(--brand-solid);
+}
+.rk.me .nm {
+  color: var(--brand-solid);
+  font-weight: 600;
+}
+
+/* ---------- 横幅 / 排名 ---------- */
+.banner {
+  margin: 12px;
+  border-radius: 14px;
+  padding: 12px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--brand1), var(--brand2));
+}
+.standrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 14px;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+}
+.standrow .no {
+  width: 22px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 13px;
+  flex: none;
+}
+.standrow.r1 .no {
+  color: var(--gold-num);
+}
+.standrow .nm {
+  font-size: 13px;
+}
+.standrow .amt {
+  margin-left: auto;
+  font-weight: 700;
+  font-size: 14px;
+}
+.standrow.hl {
+  background: var(--brand-tint);
+}
+.standrow.hl .nm {
+  color: var(--brand-solid);
+  font-weight: 600;
+}
+.standrow.hl .ava {
+  box-shadow: 0 0 0 2px var(--brand-solid);
+}
+
+/* ---------- 流水分局 ---------- */
+.tgroup {
+  background: var(--card);
+}
+.rounddiv {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px 6px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.rounddiv::before,
+.rounddiv::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* ---------- 流水 ---------- */
+.trow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 14px;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+}
+.tinfo {
+  min-width: 0;
+}
+/* 句子里的"我"：名字高亮，不加额外元素保证行对齐 */
+.mename {
+  color: var(--brand-solid);
+  font-weight: 600;
+}
+/* 其他成员的名字：加粗高亮（绿色专属"我"） */
+.oname {
+  font-weight: 600;
+}
+/* 连接词弱化，突出人名 */
+.wmid {
+  color: var(--muted);
+}
+.who {
+  font-size: 13px;
+}
+.meta {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.tright {
+  margin-left: auto;
+  text-align: right;
+  flex: none;
+}
+.amt {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.timefoot {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  padding: 14px 0 4px;
+}
+.archived {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  padding: 4px 0 24px;
+}
+.padbot {
+  height: 84px;
+}
+
+/* ---------- 个人结算按钮（胶囊） / 已结算提示 ---------- */
+.fab {
+  position: fixed;
+  right: 14px;
+  bottom: 32px;
+  z-index: 50;
+  border: none;
+  border-radius: 999px;
+  min-width: 48px;
+  padding: 0 18px;
+  height: 48px;
+  font-size: 13px;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--gold1), var(--gold2));
+  color: var(--gold-ink);
+  box-shadow: 0 8px 16px rgba(160, 120, 40, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fab:active {
+  transform: scale(0.94);
+}
+.rk.settled {
+  opacity: 0.55;
+}
+.stag {
+  margin-top: 1px;
+  font-size: 9px;
+  color: var(--muted);
+  line-height: 1;
+}
+.selfhint {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 44px;
+  z-index: 40;
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+/* ---------- 转账弹窗 ---------- */
+.achips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.achip {
+  flex: 1 0 70px;
+  height: 56px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 0;
+  font-size: 17px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+.achip.on {
+  background: var(--brand-solid);
+  border-color: transparent;
+  color: #fff;
+  font-weight: 600;
+}
+/* 转账弹窗：屏幕居中显示 */
+.transfer-card {
+  border-radius: 16px;
+}
+/* 确认转账按钮与金额框同高 */
+.cta {
+  height: 56px;
+  border-radius: 10px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+.amtbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 9px 13px;
+  background: var(--bg);
+  margin-top: 10px;
+}
+.amtbox .yen {
+  font-size: 17px;
+  font-weight: 600;
+}
+.amtbox input {
+  width: 100%;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* ---------- 房码弹窗 ---------- */
+.qrsheet {
+  text-align: center;
+}
+.qrwrap {
+  margin: 14px auto 12px;
+  background: #fff;
+  padding: 12px;
+  border-radius: 14px;
+  width: max-content;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+.qr {
+  width: 180px;
+  height: 180px;
+  display: block;
+}
+.qrplaceholder {
+  width: 180px;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.qrplaceholder .bigno {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--ink);
+}
+.qrplaceholder .smallp {
+  font-size: 10px;
+  color: var(--muted);
+}
+.qrno {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.qrtip {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 6px;
+}

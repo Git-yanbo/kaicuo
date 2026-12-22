@@ -1,0 +1,86 @@
+<view wx:if="{{loading}}" class="empty">加载中…</view>
+
+<block wx:elif="{{user}}">
+  <!-- 统计卡 -->
+  <view class="pcard">
+    <view class="top">
+      <view class="ava">
+        <image wx:if="{{user.avatar}}" src="{{user.avatar}}" mode="aspectFill" />
+        <text wx:else>{{user.emoji}}</text>
+      </view>
+      <view class="pname">{{user.name}}</view>
+      <text class="heroamt">{{stats.netText}}</text>
+    </view>
+    <view class="statrow">
+      <button class="stat asbtn {{filter === 'win' ? 'on' : ''}}" data-f="win" bindtap="setFilter">
+        <text class="num">{{stats.wins}}</text>
+        <text class="lab">胜场</text>
+      </button>
+      <button class="stat asbtn {{filter === 'lose' ? 'on' : ''}}" data-f="lose" bindtap="setFilter">
+        <text class="num">{{stats.losses}}</text>
+        <text class="lab">负场</text>
+      </button>
+      <button class="stat asbtn" bindtap="openLeaderboard">
+        <text class="num">{{stats.rank}} ›</text>
+        <text class="lab">排名</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 筛选条 -->
+  <view wx:if="{{filter}}" class="hfilter">
+    仅显示{{filter === 'win' ? '胜场' : '负场'}}的战局
+    <text class="unfilter" bindtap="clearFilter">✕</text>
+  </view>
+
+  <!-- 历史战局 -->
+  <view class="sect-head">
+    <text>历史战局</text>
+    <view class="headright">
+      <text class="small" wx:if="{{shownRooms.length}}">{{shownRooms.length}} 局</text>
+    </view>
+  </view>
+
+  <view wx:if="{{!shownRooms.length}}" class="empty">
+    <text wx:if="{{rooms.length}}">没有{{filter === 'win' ? '胜场' : '负场'}}的战局</text>
+    <text wx:else>暂无历史战局，快去开一局吧</text>
+  </view>
+
+  <block wx:for="{{years}}" wx:for-item="yg" wx:for-index="yi" wx:key="year">
+    <view class="yearbar">
+      <text class="ytitle">{{yg.year}}年</text>
+      <text class="{{yg.yearCls}}">{{yg.yearText}}</text>
+    </view>
+    <view class="hcellwrap" wx:for="{{yg.rooms}}" wx:for-item="row" wx:for-index="ri" wx:key="roomId">
+      <view class="hdel" data-room="{{row.roomId}}" bindtap="deleteHistory">删除</view>
+      <view
+        class="hswipe {{row.touching ? 'touching' : ''}}"
+        style="transform: translateX({{row.offsetX || 0}}px)"
+        data-room="{{row.roomId}}"
+        data-yi="{{yi}}"
+        data-ri="{{ri}}"
+        bindtouchstart="onRowTouchStart"
+        bindtouchmove="onRowTouchMove"
+        bindtouchend="onRowTouchEnd"
+      >
+        <view class="hrow" data-room="{{row.roomId}}" data-yi="{{yi}}" data-ri="{{ri}}" bindtap="openDetail">
+          <view class="badge {{row.badge}}">{{row.badgeText}}</view>
+          <view class="hinfo">
+            <view class="hdate">{{row.dateText}}</view>
+            <view class="htime">{{row.timeText}}</view>
+          </view>
+          <text class="hamt {{row.netCls}}">{{row.netText}}</text>
+          <text class="hmore">›</text>
+        </view>
+        <view class="hmem">
+          <view class="hm {{m.isMe ? 'me' : ''}}" wx:for="{{row.members}}" wx:for-item="m" wx:key="name">
+            <text class="hn {{m.isMe ? 'mename' : ''}}">{{m.name}}</text>
+            <text class="hv {{m.netCls}}">{{m.netText}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+</block>
+
+<view wx:else class="empty">加载失败，请返回重试</view>

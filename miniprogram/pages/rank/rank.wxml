@@ -1,0 +1,36 @@
+<view class="page">
+  <scroll-view class="mrow" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+    <view class="mchip {{month === '' ? 'on' : ''}}" data-m="" bindtap="pickMonth">全部</view>
+    <view class="mchip {{month === currentMonth ? 'on' : ''}}" data-m="{{currentMonth}}" bindtap="pickMonth">当月</view>
+  </scroll-view>
+  <view class="sub">按总积分排名 · 共 {{leaderboard.length}} 位牌友</view>
+
+  <view class="lbrow lbhead">
+    <text class="c-rank">排名</text>
+    <text class="c-name">成员</text>
+    <text class="c-num">胜场</text>
+    <text class="c-num">负场</text>
+    <text class="c-num">胜率</text>
+    <text class="c-num">总积分</text>
+  </view>
+
+  <view class="lbrow {{p.isMe ? 'me' : ''}}" wx:for="{{leaderboard}}" wx:for-item="p" wx:key="uid">
+    <view class="c-rank">
+      <text class="lbno {{p.rank === 1 ? 'g' : ''}}">{{p.rank}}</text>
+    </view>
+    <view class="c-name">
+      <view class="ava small mini">
+        <image wx:if="{{p.avatar}}" src="{{p.avatar}}" mode="aspectFill" />
+        <text wx:else>{{p.emoji}}</text>
+      </view>
+      <text class="lbname">{{p.name}}</text>
+    </view>
+    <text class="c-num">{{p.wins}}</text>
+    <text class="c-num">{{p.losses}}</text>
+    <text class="c-num">{{p.rate}}</text>
+    <text class="c-num {{p.points > 0 ? 'pos' : p.points < 0 ? 'neg' : 'zero'}}">{{p.points > 0 ? '+' : ''}}{{p.points}}</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty">加载中…</view>
+  <view wx:if="{{!loading && !leaderboard.length}}" class="empty">暂无数据，先去打一局吧</view>
+</view>
